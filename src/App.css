@@ -1,0 +1,143 @@
+@custom-variant hover (&:hover); /* Remove before deployment */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: hsl(150 25% 96%);
+  --foreground: hsl(218 63% 12%);
+
+  /* Color */
+  --snow: hsl(0 0% 90%);
+
+  --primary: hsl(353 80% 39%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  --secondary: hsl(150 50% 30%);
+  --secondary-foreground: var(--primary-foreground);
+
+  --accent: hsl(44 93% 47%); /* Deep Champagne Gold */
+  --accent-foreground: hsl(150 63% 12%);
+
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  /* Border */
+  --border: hsl(150 20% 85%);
+  --toggle-border: var(--snow);
+  --reset-border: var(--border);
+
+  --christmas-green: hsl(150 63% 22%);
+  --christmas-gold: hsl(45 93% 47%);
+  --christmas-cream: hsl(45 50% 96%);
+  --card: hsl(0 0% 100%);
+
+  /* Typography */
+  --font-festive: "Mountains of Christmas", cursive;
+  --font-body: "Nunito", sans-serif;
+
+  --muted: hsl(150 15% 90%);
+  --muted-foreground: hsl(150 20% 40%);
+
+  /* Shadows */
+  --shadow-festive: 0 10px 40px -10px var(--christmas-green) / 0.2;
+  --shadow-card: 0 20px 60px -15px var(--christmas-green) / 0.15;
+}
+
+.dark {
+  --background: hsl(218 33% 12%);
+  --foreground: hsl(0 0% 98%);
+
+  /* Border */
+  --toggle-border: hsl(218 20% 22%);
+
+  --card: hsl(218 30% 16%);
+
+  --muted-foreground: hsl(150 25% 66%);
+
+  --reset-border: var(--toggle-border);
+
+  --christmas-cream: hsl(45 18% 18%);
+
+  --primary: hsl(353 70% 55%);
+
+  --christmas-gold: hsl(45 85% 62%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-festive);
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: hsl(var(--snow));
+  opacity: 0.7;
+  animation: snowfall linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animation */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(20px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px
+      color-mix(in srgb, var(--christmas-gold) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 40px
+      color-mix(in srgb, var(--christmas-gold) 50%, transparent);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
